@@ -1,0 +1,88 @@
+
+@startuml
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  ArrowColor #424242
+}
+skinparam actorStyle awesome
+
+actor "User" as U
+actor "Admin" as A
+actor "Notification System" as N
+
+rectangle "Daily Habit Tracker System" {
+
+  package "Account Management" {
+    usecase "Register" as UC1
+    usecase "Login" as UC2
+    usecase "Edit Profile" as UC3
+    usecase "Logout" as UC4
+  }
+
+  package "Habit Management" {
+    usecase "Add Habit" as UC5
+    usecase "Edit Habit" as UC6
+    usecase "Delete Habit" as UC7
+    usecase "Track Daily Habit" as UC8
+    usecase "Select Habit" as UC9
+  }
+
+  package "Progress Tracking" {
+    usecase "View Daily Progress" as UC10
+    usecase "View Weekly Report" as UC11
+    usecase "View Monthly Report" as UC12
+  }
+
+  package "Lifestyle Management" {
+    usecase "Track Sleep" as UC13
+    usecase "Track Water Intake" as UC14
+    usecase "Track Physical Activity" as UC15
+  }
+
+  package "Notification Management" {
+    usecase "Set Reminder" as UC16
+    usecase "Receive Notification" as UC17
+  }
+
+  package "Administration" {
+    usecase "Manage Users" as UC18
+  }
+}
+
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+
+U --> UC10
+U --> UC11
+U --> UC12
+
+U --> UC13
+U --> UC14
+U --> UC15
+
+U --> UC16
+N --> UC17
+
+A --> UC18
+
+UC8 ..> UC9 : <<include>>
+UC11 ..> UC10 : <<include>>
+UC12 ..> UC10 : <<include>>
+
+UC17 ..> UC16 : <<extend>>
+
+@enduml
